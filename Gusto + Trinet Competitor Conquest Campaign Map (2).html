@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competitor Conquest Campaign Timeline</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #f9fafb 100%);
+            padding: 40px 20px;
+            color: #1a202c;
+        }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.07); overflow: hidden; }
+        .header { padding: 40px; background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%); color: white; }
+        .header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+        .header p { font-size: 14px; opacity: 0.95; margin-bottom: 16px; }
+        .phase-info { display: flex; gap: 24px; margin-top: 20px; font-size: 13px; }
+        .phase-item { display: flex; align-items: center; gap: 8px; }
+        .phase-dot { width: 12px; height: 12px; border-radius: 2px; }
+
+        .content { padding: 40px; }
+        .legend { display: flex; gap: 32px; margin-bottom: 32px; flex-wrap: wrap; padding: 16px; background: #f8fafc; border-radius: 8px; border-left: 4px solid #2563eb; }
+        .legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+        .legend-color { width: 18px; height: 18px; border-radius: 3px; }
+
+        .timeline-container { margin-bottom: 40px; }
+        .timeline-section { margin-bottom: 2px; }
+        .section-header {
+            background: #e0e7ff;
+            padding: 14px 16px;
+            font-weight: 600;
+            font-size: 13px;
+            color: #1e40af;
+            border-left: 4px solid #2563eb;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .channel-row { display: grid; grid-template-columns: 200px 1fr; gap: 0; border-bottom: 1px solid #e2e8f0; min-height: 52px; align-items: center; }
+        .channel-label { padding: 12px 16px; font-size: 13px; font-weight: 500; background: #f8fafc; border-right: 1px solid #e2e8f0; word-wrap: break-word; }
+        .channel-label.tier1 { padding-left: 24px; }
+        .channel-label.tier2 { padding-left: 40px; color: #64748b; font-size: 12px; }
+        .timeline-bars { padding: 8px 16px; position: relative; display: flex; align-items: center; height: 36px; }
+
+        svg { width: 100%; height: 34px; margin-right: 12px; }
+        .bar-rect { rx: 4px; }
+        .bar-phase1 { fill: #fef3c7; stroke: #f59e0b; stroke-width: 1.5; }
+        .bar-phase2 { fill: #fbf8e8; stroke: #d97706; stroke-width: 1.5; }
+        .bar-ongoing { fill: #f0fdf4; stroke: #10b981; stroke-width: 1.5; }
+        .bar-webinar { fill: #e0e7ff; stroke: #2563eb; stroke-width: 1.5; }
+        .bar-label { font-size: 12px; font-weight: 600; fill: #1a202c; pointer-events: none; text-anchor: middle; dominant-baseline: middle; }
+
+        .week-ruler { display: grid; grid-template-columns: 200px 1fr; gap: 0; margin-bottom: 16px; }
+        .week-ruler-empty { background: #f8fafc; }
+        .week-marks { display: grid; grid-template-columns: repeat(10, 1fr); gap: 0; padding: 8px 16px; background: #f0f4f8; }
+        .week-mark { text-align: center; font-size: 11px; font-weight: 600; color: #475569; padding: 6px 0; border-right: 1px solid #cbd5e1; }
+        .week-mark:last-child { border-right: none; }
+
+        .footer { padding: 24px 40px; background: #f8fafc; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b; }
+        .footer h3 { margin-bottom: 8px; color: #1a202c; font-weight: 600; font-size: 13px; }
+        .footer p { margin-bottom: 6px; line-height: 1.5; }
+
+        .hover-tooltip { position: absolute; background: #1a202c; color: white; padding: 6px 10px; border-radius: 4px; font-size: 11px; white-space: nowrap; z-index: 10; pointer-events: none; opacity: 0; transition: opacity 0.2s; bottom: -30px; }
+        svg:hover ~ .hover-tooltip { opacity: 1; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Competitor Conquest Q1 10-Week Timeline</h1>
+            <p>TriNet & Gusto PEO/Payroll Switching Initiative (Jun 22 – Aug 24)</p>
+            <div class="phase-info">
+                <div class="phase-item">
+                    <div class="phase-dot" style="background: #fef3c7; border: 1px solid #f59e0b;"></div>
+                    <span><strong>Phase 1: PEO Promo (Gusto)</strong> Jul 6–Aug 10</span>
+                </div>
+                <div class="phase-item">
+                    <div class="phase-dot" style="background: #fbf8e8; border: 1px solid #d97706;"></div>
+                    <span><strong>Phase 2: Gusto Payroll</strong> Aug 10+ (non-responders)</span>
+                </div>
+                <div class="phase-item">
+                    <div class="phase-dot" style="background: #f0fdf4; border: 1px solid #10b981;"></div>
+                    <span><strong>Both/Ongoing</strong> Full duration</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="week-ruler">
+                <div class="week-ruler-empty"></div>
+                <div class="week-marks">
+                    <div class="week-mark">W1<br>Jun 22</div>
+                    <div class="week-mark">W2<br>Jun 29</div>
+                    <div class="week-mark">W3<br>Jul 6</div>
+                    <div class="week-mark">W4<br>Jul 13</div>
+                    <div class="week-mark">W5<br>Jul 20</div>
+                    <div class="week-mark">W6<br>Jul 27</div>
+                    <div class="week-mark">W7<br>Aug 3</div>
+                    <div class="week-mark">W8<br>Aug 10</div>
+                    <div class="week-mark">W9<br>Aug 17</div>
+                    <div class="week-mark">W10<br>Aug 24</div>
+                </div>
+            </div>
+
+            <div class="timeline-container">
+                <!-- OUTBOUND CADENCES -->
+                <div class="timeline-section">
+                    <div class="section-header">📤 Outbound Cadences (Primary Lever)</div>
+                    <p style="padding: 12px 16px; font-size: 12px; color: #64748b; background: #f8fafc; margin: 0;">
+                        <strong>Tier 1 (Known Audiences):</strong> Gong Engage | <strong>Tier 2 (New Audiences):</strong> Unify
+                    </p>
+
+                    <div class="channel-row">
+                        <div class="channel-label tier1">Tier 1: TriNet (Known Accounts)</div>
+                        <div class="timeline-bars">
+                            <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                                <rect class="bar-rect bar-ongoing" x="200" y="8" width="800" height="14" />
+                                <text class="bar-label" x="600" y="15">3-month PEO messaging</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="channel-row">
+                        <div class="channel-label tier1">Tier 1: Gusto PEO (Known Accounts)</div>
+                        <div class="timeline-bars">
+                            <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                                <g>
+                                    <rect class="bar-rect bar-phase1" x="200" y="8" width="650" height="14" />
+                                    <text class="bar-label" x="525" y="15">6-month PEO promo</text>
+                                </g>
+                                <g>
+                                    <rect class="bar-rect bar-phase2" x="850" y="8" width="150" height="14" />
+                                    <text class="bar-label" x="925" y="15">Payroll</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="channel-row">
+                        <div class="channel-label tier2">Tier 2: TriNet (New Audiences)</div>
+                        <div class="timeline-bars">
+                            <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                                <rect class="bar-rect bar-ongoing" x="200" y="8" width="800" height="14" />
+                                <text class="bar-label" x="600" y="15">Awareness messaging</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="channel-row">
+                        <div class="channel-label tier2">Tier 2: Gusto (New Audiences)</div>
+                        <div class="timeline-bars">
+                            <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                                <rect class="bar-rect bar-phase1" x="200" y="8" width="800" height="14" />
+                                <text class="bar-label" x="600" y="15">Awareness messaging hinting at promo</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- PAID SOCIAL -->
+                <div class="timeline-section">
+                    <div class="section-header">💰 Paid Social</div>
+
+                    <div class="channel-row">
+                        <div class="channel-label tier1">TriNet</div>
+                        <div class="timeline-bars">
+                            <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                                <rect class="bar-rect bar-ongoing" x="0" y="8" width="1000" height="14" />
+                                <text class="bar-label" x="500" y="15">Awareness messaging</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="channel-row">
+                        <div class="channel-label tier1">Gusto</div>
+                        <div class="timeline-bars">
+                            <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                                <g>
+                                    <rect class="bar-rect bar-phase1" x="200" y="8" width="650" height="14" />
+                                    <text class="bar-label" x="525" y="15">Awareness messaging</text>
+                                </g>
+                                <g>
+                                    <rect class="bar-rect bar-phase2" x="850" y="8" width="150" height="14" />
+                                    <text class="bar-label" x="925" y="15">Payroll</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ORGANIC SOCIAL -->
+                <div class="timeline-section">
+                    <div class="section-header">📱 Organic Social</div>
+
+                    <div class="channel-row">
+                        <div class="channel-label tier1">Both (2x/month posts)</div>
+                        <div class="timeline-bars">
+                            <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                                <rect class="bar-rect bar-ongoing" x="100" y="8" width="900" height="14" />
+                                <text class="bar-label" x="550" y="15">2x/month posts (TBD dates)</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DIRECT MAIL -->
+                <div class="timeline-section">
+                    <div class="section-header">✉️ Direct Mail</div>
+
+                    <div class="channel-row">
+                        <div class="channel-label tier1">Tier 1: TriNet & Gusto</div>
+                        <div class="timeline-bars">
+                            <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                                <rect class="bar-rect bar-phase1" x="100" y="8" width="900" height="14" />
+                                <text class="bar-label" x="550" y="15">Promo messaging – 1x/month</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="channel-row">
+                        <div class="channel-label tier2">Tier 2: Awareness/Intent List</div>
+                        <div class="timeline-bars">
+                            <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                                <rect class="bar-rect bar-ongoing" x="100" y="8" width="900" height="14" />
+                                <text class="bar-label" x="550" y="15">Awareness messaging – 1x/month</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTENT SYNDICATION -->
+                <div class="timeline-section">
+                    <div class="section-header">📰 Content Syndication</div>
+
+                    <div class="channel-row">
+                        <div class="channel-label tier1">TriNet and Gusto</div>
+                        <div class="timeline-bars">
+                            <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                                <g>
+                                    <rect class="bar-rect bar-webinar" x="100" y="8" width="150" height="14" />
+                                    <text class="bar-label" x="175" y="15">Kickoff</text>
+                                </g>
+                                <g>
+                                    <rect class="bar-rect bar-ongoing" x="250" y="8" width="750" height="14" />
+                                    <text class="bar-label" x="625" y="15">Running</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WEBINAR -->
+                <div class="timeline-section">
+                    <div class="section-header">🎤 Webinar (TriNet & Gusto)</div>
+
+                    <div class="channel-row">
+                        <div class="channel-label tier1">Timeline</div>
+                        <div class="timeline-bars">
+                            <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                                <g>
+                                    <rect class="bar-rect bar-webinar" x="0" y="8" width="400" height="14" />
+                                    <text class="bar-label" x="200" y="15">Planning</text>
+                                </g>
+                                <g>
+                                    <rect class="bar-rect bar-webinar" x="400" y="8" width="150" height="14" />
+                                    <text class="bar-label" x="475" y="15">Promo</text>
+                                </g>
+                                <g>
+                                    <rect class="bar-rect bar-phase1" x="550" y="8" width="100" height="14" />
+                                    <text class="bar-label" x="600" y="15">Live</text>
+                                </g>
+                                <g>
+                                    <rect class="bar-rect bar-phase1" x="650" y="8" width="350" height="14" />
+                                    <text class="bar-label" x="825" y="15">Post-event</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FIELD ACTIVATION -->
+                <div class="timeline-section">
+                    <div class="section-header">🎯 Field Activation</div>
+
+                    <div class="channel-row">
+                        <div class="channel-label tier1">Share Live Audiences</div>
+                        <div class="timeline-bars">
+                            <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                                <rect class="bar-rect bar-webinar" x="0" y="8" width="250" height="14" />
+                                <text class="bar-label" x="125" y="15">Now–Jul 6</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="channel-row">
+                        <div class="channel-label tier1">Account Invitations</div>
+                        <div class="timeline-bars">
+                            <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                                <rect class="bar-rect bar-ongoing" x="0" y="8" width="1000" height="14" />
+                                <text class="bar-label" x="500" y="15">Field activation through Aug 24</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LIFECYCLE EMAIL -->
+                <div class="timeline-section">
+                    <div class="section-header">📧 Lifecycle Email</div>
+
+                    <div class="channel-row">
+                        <div class="channel-label tier1">Nurture Sequences</div>
+                        <div class="timeline-bars">
+                            <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                                <g>
+                                    <rect class="bar-rect bar-phase1" x="250" y="8" width="500" height="14" />
+                                    <text class="bar-label" x="500" y="15">Phase 1: PEO</text>
+                                </g>
+                                <g>
+                                    <rect class="bar-rect bar-phase2" x="750" y="8" width="250" height="14" />
+                                    <text class="bar-label" x="875" y="15">Phase 2: Payroll</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="channel-row">
+                        <div class="channel-label tier2">One-off Campaigns</div>
+                        <div class="timeline-bars">
+                            <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                                <g>
+                                    <rect class="bar-rect bar-phase1" x="200" y="8" width="250" height="14" />
+                                    <text class="bar-label" x="325" y="15">July</text>
+                                </g>
+                                <g>
+                                    <rect class="bar-rect bar-phase2" x="650" y="8" width="350" height="14" />
+                                    <text class="bar-label" x="825" y="15">August</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="channel-row">
+                        <div class="channel-label tier2">Webinar Follow-up</div>
+                        <div class="timeline-bars">
+                            <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                                <rect class="bar-rect bar-webinar" x="450" y="8" width="300" height="14" />
+                                <text class="bar-label" x="600" y="15">Post-webinar nurture</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="channel-row">
+                        <div class="channel-label tier2">Winback: Gusto</div>
+                        <div class="timeline-bars">
+                            <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                                <rect class="bar-rect bar-phase1" x="200" y="8" width="250" height="14" />
+                                <text class="bar-label" x="325" y="15">July</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="channel-row">
+                        <div class="channel-label tier2">Winback: TriNet</div>
+                        <div class="timeline-bars">
+                            <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                                <rect class="bar-rect bar-ongoing" x="200" y="8" width="250" height="14" />
+                                <text class="bar-label" x="325" y="15">July</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="padding: 40px; background: #f8fafc; border-top: 2px solid #e2e8f0;">
+            <h2 style="font-size: 18px; font-weight: 600; margin-bottom: 24px; color: #1a202c;">🌐 Content & Web Asset Timeline</h2>
+
+            <div class="week-ruler">
+                <div class="week-ruler-empty"></div>
+                <div class="week-marks">
+                    <div class="week-mark">W1<br>Jun 22</div>
+                    <div class="week-mark">W2<br>Jun 29</div>
+                    <div class="week-mark">W3<br>Jul 6</div>
+                    <div class="week-mark">W4<br>Jul 13</div>
+                    <div class="week-mark">W5<br>Jul 20</div>
+                    <div class="week-mark">W6<br>Jul 27</div>
+                    <div class="week-mark">W7<br>Aug 3</div>
+                    <div class="week-mark">W8<br>Aug 10</div>
+                    <div class="week-mark">W9<br>Aug 17</div>
+                    <div class="week-mark">W10<br>Aug 24</div>
+                </div>
+            </div>
+
+            <p style="padding: 12px 0; font-size: 12px; color: #64748b; margin-bottom: 16px;"><strong>Web Assets:</strong></p>
+
+            <div class="channel-row">
+                <div class="channel-label tier1">Compare Pages Edits</div>
+                <div class="timeline-bars">
+                    <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                        <rect class="bar-rect bar-webinar" x="150" y="8" width="60" height="14" />
+                        <text class="bar-label" x="180" y="15">Live</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="channel-row">
+                <div class="channel-label tier1">Interactive Comparison Tool CTA</div>
+                <div class="timeline-bars">
+                    <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                        <rect class="bar-rect bar-webinar" x="200" y="8" width="60" height="14" />
+                        <text class="bar-label" x="230" y="15">Live</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="channel-row">
+                <div class="channel-label tier1">Switching Page</div>
+                <div class="timeline-bars">
+                    <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                        <rect class="bar-rect bar-phase1" x="520" y="8" width="60" height="14" />
+                        <text class="bar-label" x="550" y="15">Live</text>
+                    </svg>
+                </div>
+            </div>
+
+            <p style="padding: 16px 0 12px 0; font-size: 12px; color: #64748b; margin-top: 24px;"><strong>Content Assets:</strong></p>
+
+            <div class="channel-row">
+                <div class="channel-label tier2">Guide to Switching PEOs (Download)</div>
+                <div class="timeline-bars">
+                    <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                        <rect class="bar-rect bar-phase1" x="130" y="8" width="50" height="14" />
+                        <text class="bar-label" x="155" y="15">Jun 26</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="channel-row">
+                <div class="channel-label tier2">A Guide to Calculating Your HR Software ROI (Blog)</div>
+                <div class="timeline-bars">
+                    <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                        <rect class="bar-rect bar-phase1" x="190" y="8" width="50" height="14" />
+                        <text class="bar-label" x="215" y="15">Jul 2</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="channel-row">
+                <div class="channel-label tier2">Competitor Webinar Clips (Justworks)</div>
+                <div class="timeline-bars">
+                    <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                        <rect class="bar-rect bar-webinar" x="330" y="8" width="50" height="14" />
+                        <text class="bar-label" x="355" y="15">Jul 17</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="channel-row">
+                <div class="channel-label tier2">Competitor Webinar Clips (Stories)</div>
+                <div class="timeline-bars">
+                    <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                        <rect class="bar-rect bar-webinar" x="330" y="8" width="50" height="14" />
+                        <text class="bar-label" x="355" y="15">Jul 17</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="channel-row">
+                <div class="channel-label tier2">TBD Webinar</div>
+                <div class="timeline-bars">
+                    <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                        <rect class="bar-rect bar-webinar" x="540" y="8" width="60" height="14" />
+                        <text class="bar-label" x="570" y="15">Late Jul</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="channel-row">
+                <div class="channel-label tier2">A Step-by-Step Look at Switching to Justworks (Demo)</div>
+                <div class="timeline-bars">
+                    <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                        <rect class="bar-rect bar-phase1" x="395" y="8" width="50" height="14" />
+                        <text class="bar-label" x="420" y="15">Jul 21</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="channel-row">
+                <div class="channel-label tier2">Switching PEOs: Your 5-Step Guide to a Smooth Transition (Blog)</div>
+                <div class="timeline-bars">
+                    <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                        <rect class="bar-rect bar-phase1" x="650" y="8" width="50" height="14" />
+                        <text class="bar-label" x="675" y="15">Aug 7</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="channel-row">
+                <div class="channel-label tier2">5 Signs It's Time to Switch Your PEO (Blog/Download)</div>
+                <div class="timeline-bars">
+                    <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                        <rect class="bar-rect bar-phase2" x="750" y="8" width="50" height="14" />
+                        <text class="bar-label" x="775" y="15">Aug 14</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="channel-row">
+                <div class="channel-label tier2">How [Company] Saved Time, Money & Stress (Case Study)</div>
+                <div class="timeline-bars">
+                    <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                        <rect class="bar-rect bar-phase2" x="835" y="8" width="50" height="14" />
+                        <text class="bar-label" x="860" y="15">Aug 19</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="channel-row">
+                <div class="channel-label tier2">What to Look for When Evaluating a PEO (Blog/Download)</div>
+                <div class="timeline-bars">
+                    <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+                        <rect class="bar-rect bar-phase2" x="855" y="8" width="50" height="14" />
+                        <text class="bar-label" x="880" y="15">Aug 21</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h3>⚙️ Dependencies & Background</h3>
+            <p><strong>Audience Expansion:</strong> Tier 2 audiences will be continuously expanded and refined through Unify based on engagement signals and response rates from Tier 1</p>
+            <p><strong>Payroll Pivot (Mid-Week 9):</strong> The transition from PEO to Payroll messaging will be triggered by engagement thresholds and non-responder identification. Field team will support coordination with known accounts</p>
+            <p><strong>Webinar as Centerpiece:</strong> The TriNet & Gusto webinar is a critical milestone driving downstream content, email nurture sequences, and post-event campaigns. Planning begins immediately; promotion ramps in late July</p>
+            <p><strong>Content Syndication Setup:</strong> Week 1–2 planning and negotiation with syndication partners; live distribution begins Week 3 and runs continuously through campaign close</p>
+            <p><strong>Field Activation Parallel Track:</strong> Shared live audiences enable field team to begin account research and relationship building. High-quality account invitations to relevant activations drive awareness and credibility alongside digital campaigns</p>
+            <p style="margin-top: 12px; font-size: 11px; color: #94a3b8;"><strong>To confirm accuracy:</strong> Please review this timeline with your respective channel owners and confirm all start dates, messaging approaches, and deliverables align. Flag any conflicts or dependencies immediately.</p>
+        </div>
+    </div>
+</body>
+</html>
